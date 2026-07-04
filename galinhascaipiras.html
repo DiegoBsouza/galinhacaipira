@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🐔 Guia da Criação de Galinhas Caipiras</title>
+    <style>
+        /* ========== RESET E BASE ========== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f7f2eb;
+            color: #2d2d2d;
+            line-height: 1.6;
+        }
+
+        /* ========== HEADER ========== */
+        header {
+            background: linear-gradient(135deg, #2d5a1e, #4a8c3a);
+            color: #fff;
+            padding: 20px 20px 15px;
+            text-align: center;
+            border-bottom: 6px solid #f5c842;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: "🐔 🥚 🌽 🐓";
+            position: absolute;
+            font-size: 60px;
+            opacity: 0.08;
+            right: -20px;
+            top: -10px;
+            transform: rotate(-10deg);
+            letter-spacing: 30px;
+        }
+
+        header h1 {
+            font-size: 2.2em;
+            font-weight: 800;
+            text-shadow: 2px 2px 6px rgba(0,0,0,0.3);
+            letter-spacing: 1px;
+        }
+
+        header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+            margin-top: 4px;
+            font-style: italic;
+        }
+
+        /* ========== MENU DE NAVEGAÇÃO ========== */
+        nav {
+            background: #3d2b1f;
+            padding: 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            border-bottom: 3px solid #f5c842;
+        }
+
+        nav a {
+            color: #f5e6d3;
+            text-decoration: none;
+            padding: 14px 20px;
+            font-weight: 600;
+            font-size: 0.95em;
+            transition: all 0.3s ease;
+            border-bottom: 3px solid transparent;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        nav a:hover {
+            background: #4a3728;
+            border-bottom-color: #f5c842;
+            color: #fff;
+            transform: translateY(-2px);
+        }
+
+        nav a .icon {
+            font-size: 1.2em;
+        }
+
+        /* ========== CONTEÚDO PRINCIPAL ========== */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 30px 25px;
+        }
+
+        /* ========== SEÇÕES ========== */
+        .secao {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .secao.ativa {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .secao h2 {
+            font-size: 2em;
+            color: #2d5a1e;
+            border-bottom: 4px solid #f5c842;
+            padding-bottom: 10px;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .secao h2 .emoji-titulo {
+            font-size: 1.2em;
+        }
+
+        .secao h3 {
+            font-size: 1.4em;
+            color: #3d2b1f;
+            margin-top: 25px;
+            margin-bottom: 10px;
+            padding-left: 12px;
+            border-left: 5px solid #f5c842;
+        }
+
+        .secao h4 {
+            font-size: 1.1em;
+            color: #4a7a3a;
+            margin-top: 18px;
+            margin-bottom: 6px;
+        }
+
+        .secao p {
+            margin-bottom: 12px;
+            text-align: justify;
+        }
+
+        .secao ul, .secao ol {
+            margin: 10px 0 15px 25px;
+        }
+
+        .secao li {
+            margin-bottom: 6px;
+        }
+
+        /* ========== CAIXAS DE DESTAQUE ========== */
+        .box-destaque {
+            background: #e8f0e3;
+            border-left: 6px solid #2d5a1e;
+            padding: 15px 20px;
+            margin: 15px 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .box-alerta {
+            background: #fff3e0;
+            border-left: 6px solid #e67e22;
+            padding: 15px 20px;
+            margin: 15px 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .box-info {
+            background: #e3ecf5;
+            border-left: 6px solid #2980b9;
+            padding: 15px 20px;
+            margin: 15px 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .box-importante {
+            background: #fde8e8;
+            border-left: 6px solid #c0392b;
+            padding: 15px 20px;
+            margin: 15px 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        /* ========== TABELAS ========== */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            font-size: 0.95em;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        table th {
+            background: #2d5a1e;
+            color: #fff;
+            padding: 10px 12px;
+            text-align: left;
+            border: 1px solid #2d5a1e;
+        }
+
+        table td {
+            padding: 10px 12px;
+            border: 1px solid #ddd;
+            vertical-align: top;
+        }
+
+        table tr:nth-child(even) {
+            background: #f9f6f2;
+        }
+
+        table tr:hover {
+            background: #f0ece6;
+        }
+
+        .selo-box {
+            display: inline-block;
+            padding: 3px 12px;
+            border-radius: 4px;
+            font-weight: bold;
+            color: #fff;
+            font-size: 0.85em;
+        }
+
+        .selo-federal { background: #1a7a3a; }
+        .selo-estadual { background: #0a5a8a; }
+        .selo-municipal { background: #b87a0a; }
+
+        /* ========== CONTATOS ========== */
+        .contato-box {
+            background: #f0f4f0;
+            padding: 15px 20px;
+            border-radius: 8px;
+            border: 1px solid #c5d5c0;
+            margin: 12px 0;
+        }
+
+        .contato-box p {
+            margin: 4px 0;
+        }
+
+        .contato-box strong {
+            color: #2d5a1e;
+        }
+
+        /* ========== ÍCONES FLUTUANTES (decoração) ========== */
+        .icone-decorativo {
+            display: inline-block;
+            font-size: 1.1em;
+            margin-right: 6px;
+        }
+
+        /* ========== FOOTER ========== */
+        footer {
+            background: #3d2b1f;
+            color: #d4c5b5;
+            text-align: center;
+            padding: 25px 20px;
+            margin-top: 40px;
+            border-top: 6px solid #f5c842;
+        }
+
+        footer p {
+            margin: 4px 0;
+            font-size: 0.95em;
+        }
+
+        footer a {
+            color: #f5c842;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* ========== RESPONSIVIDADE ========== */
+        @media (max-width: 768px) {
+            header h1 { font-size: 1.5em; }
+            nav a { padding: 10px 12px; font-size: 0.8em; }
+            .container { padding: 15px; }
+            .secao h2 { font-size: 1.4em; }
+            table { font-size: 0.8em; }
+            table th, table td { padding: 6px 8px; }
+        }
+
+        @media (max-width: 480px) {
+            nav a { padding: 8px 10px; font-size: 0.7em; }
+            header h1 { font-size: 1.2em; }
+            .secao h2 { font-size: 1.1em; }
+            .secao ul, .secao ol { margin-left: 15px; }
+        }
+
+        /* ========== BOTÃO TOPO ========== */
+        .btn-topo {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background: #2d5a1e;
+            color: #fff;
+            border: none;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            font-size: 1.5em;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+            display: none;
+            z-index: 999;
+        }
+
+        .btn-topo:hover {
+            background: #4a8c3a;
+            transform: scale(1.1);
+        }
+
+        .btn-topo.visivel {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==================== HEADER ==================== -->
+    <header>
+        <h1>🐔 Guia Completo da Criação de Galinhas Caipiras</h1>
+        <p>📍 Baseado nas normas ABNT NBR 16437:2016, MAPA, IMA e boas práticas</p>
+        <p style="font-size:0.9em; opacity:0.7; margin-top:4px;">🌾 Sistema semiextensivo · Bem-estar animal · Ovos certificados</p>
+    </header>
+
+    <!-- ==================== MENU ==================== -->
+    <nav>
+        <a href="#" onclick="mostrarSecao('inicio', event)" class="ativo">
+            <span class="icon">🏠</span> Início
+        </a>
+        <a href="#" onclick="mostrarSecao('bemestar', event)">
+            <span class="icon">🐓</span> Bem-Estar
+        </a>
+        <a href="#" onclick="mostrarSecao('infraestrutura', event)">
+            <span class="icon">🏚️</span> Infraestrutura
+        </a>
+        <a href="#" onclick="mostrarSecao('nutricao', event)">
+            <span class="icon">🌽</span> Nutrição
+        </a>
+        <a href="#" onclick="mostrarSecao('sanidade', event)">
+            <span class="icon">💉</span> Sanidade
+        </a>
+        <a href="#" onclick="mostrarSecao('beneficiamento', event)">
+            <span class="icon">🥚</span> Beneficiamento
+        </a>
+        <a href="#" onclick="mostrarSecao('certificacao', event)">
+            <span class="icon">📜</span> Certificação
+        </a>
+    </nav>
+
+    <!-- ==================== CONTEÚDO ==================== -->
+    <div class="container">
+
+        <!-- ====== SEÇÃO INÍCIO ====== -->
+        <div id="secao-inicio" class="secao ativa">
+            <h2><span class="emoji-titulo">🏠</span> Bem-vindo ao Guia</h2>
+
+            <p>Este guia foi elaborado para produtores de ovos caipiras de <strong>Cambuquira - MG</strong>, reunindo todas as informações necessárias para uma criação de sucesso, dentro das normas técnicas e legais.</p>
+
+            <div class="box-destaque">
+                <p><strong>🐔 O que é um ovo caipira?</strong><br>
+                Segundo a <strong>ABNT NBR 16437:2016</strong>, o ovo caipira é aquele oriundo de galinhas criadas em <strong>sistema semiextensivo</strong>, com acesso a áreas de pastejo, sem o uso profilático de antibióticos ou aditivos zootécnicos.</p>
+            </div>
+
+            <p><strong>Navegue pelos tópicos no menu acima</strong> para acessar cada guia detalhado:</p>
+
+            <ul>
+                <li><strong>🐓 Bem-Estar Animal:</strong> Como proporcionar qualidade de vida às aves.</li>
+                <li><strong>🏚️ Infraestrutura:</strong> Galpões, piquetes, equipamentos e dimensionamento.</li>
+                <li><strong>🌽 Nutrição:</strong> Alimentação balanceada, água e suplementação.</li>
+                <li><strong>💉 Sanidade:</strong> Vacinação, biosseguridade e prevenção de doenças.</li>
+                <li><strong>🥚 Beneficiamento:</strong> Processamento, classificação, embalagem e rastreabilidade.</li>
+                <li><strong>📜 Certificação:</strong> Processos para SIE, Certifica Minas, SIM e SIF.</li>
+            </ul>
+
+            <div class="box-info">
+                <p><strong>📌 Importante:</strong> Este material tem caráter <strong>informativo e orientativo</strong>. Para processos oficiais, consulte sempre os órgãos competentes (IMA, MAPA, Prefeitura).</p>
+            </div>
+        </div>
+
+        <!-- ====== SEÇÃO BEM-ESTAR ====== -->
+        <div id="secao-bemestar" class="secao">
+            <h2><span class="emoji-titulo">🐓</span> Bem-Estar Animal e Manejo Comportamental</h2>
+
+            <p>O bem-estar animal é um dos pilares da produção de ovos caipiras. Aves saudáveis e felizes produzem ovos de melhor qualidade.</p>
+
+            <h3>📋 Princípios do Bem-Estar</h3>
+            <ul>
+                <li><strong>Liberdade para expressar comportamentos naturais:</strong> ciscar, tomar banho de areia, empoleirar-se e explorar o ambiente.</li>
+                <li><strong>Acesso a áreas de pastejo:</strong> as aves devem ter contato com o solo e vegetação.</li>
+                <li><strong>Ambiente enriquecido:</strong> poleiros, ninhos, sombra e abrigos contra predadores.</li>
+                <li><strong>Manejo respeitoso:</strong> evitar estresse, manejar com calma e observar o comportamento diário.</li>
+            </ul>
+
+            <h3>🏡 Como Proporcionar Bem-Estar</h3>
+            <ul>
+                <li><strong>Área externa:</strong> Mínimo de <strong>0,5 m² por ave</strong> (recomendação da NBR 16437).</li>
+                <li><strong>Área interna:</strong> Máximo de <strong>7 aves por m²</strong>.</li>
+                <li><strong>Poleiros:</strong> Disponibilizar poleiros para as aves descansarem à noite.</li>
+                <li><strong>Ninhos:</strong> Um ninho para cada 5 galinhas, com cama limpa e seca.</li>
+                <li><strong>Sombra e abrigo:</strong> Árvores ou telhados para proteção contra sol forte e chuva.</li>
+            </ul>
+
+            <div class="box-destaque">
+                <p><strong>🐔 Observação diária:</strong> O comportamento das aves é o melhor indicador de bem-estar. Aves ativas, com penas brilhantes e boa postura são sinais de que tudo vai bem.</p>
+            </div>
+        </div>
+
+        <!-- ====== SEÇÃO INFRAESTRUTURA ====== -->
+        <div id="secao-infraestrutura" class="secao">
+            <h2><span class="emoji-titulo">🏚️</span> Infraestrutura, Instalações e Alojamento</h2>
+
+            <p>As instalações devem ser planejadas para garantir conforto, segurança e facilidade de manejo.</p>
+
+            <h3>📍 Escolha do Local</h3>
+            <ul>
+                <li>Terreno com boa drenagem, evitando áreas alagadiças.</li>
+                <li>Proteção contra ventos fortes e predadores.</li>
+                <li>Fácil acesso para transporte de insumos e ovos.</li>
+                <li>Proximidade de fonte de água de qualidade.</li>
+            </ul>
+
+            <h3>📐 Dimensionamento (NBR 16437)</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Área</th>
+                        <th>Densidade Máxima</th>
+                        <th>Observação</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Área interna (galpão)</td>
+                        <td>7 aves/m²</td>
+                        <td>Com cama e equipamentos</td>
+                    </tr>
+                    <tr>
+                        <td>Área externa (pastejo)</td>
+                        <td>0,5 m²/ave (mínimo)</td>
+                        <td>Com vegetação e sombra</td>
+                    </tr>
+                    <tr>
+                        <td>Ninhos</td>
+                        <td>1 ninho/5 galinhas</td>
+                        <td>Com cama limpa</td>
+                    </tr>
+                    <tr>
+                        <td>Poleiros</td>
+                        <td>15 a 20 cm/ave</td>
+                        <td>A 40-60 cm do chão</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>🛠️ Equipamentos Essenciais</h3>
+            <ul>
+                <li><strong>Bebedouros:</strong> Tipo nipple (bico) ou calha, limpos diariamente.</li>
+                <li><strong>Comedouros:</strong> Tubulares ou lineares, evitando desperdício.</li>
+                <li><strong>Ninhos:</strong> Individuais ou coletivos, com cama (maravalha, feno).</li>
+                <li><strong>Poleiros:</strong> Feitos de madeira ou PVC, com bordas arredondadas.</li>
+                <li><strong>Cama:</strong> Maravalha, casca de arroz ou capim seco, mantida seca e trocada regularmente.</li>
+            </ul>
+
+            <div class="box-alerta">
+                <p><strong>⚠️ Atenção:</strong> A limpeza e desinfecção periódica das instalações é fundamental para prevenir doenças.</p>
+            </div>
+        </div>
+
+        <!-- ====== SEÇÃO NUTRIÇÃO ====== -->
+        <div id="secao-nutricao" class="secao">
+            <h2><span class="emoji-titulo">🌽</span> Nutrição e Alimentação Balanceada</h2>
+
+            <p>A alimentação é o principal fator que influencia a saúde das aves e a qualidade dos ovos.</p>
+
+            <h3>🥣 Ração Balanceada</h3>
+            <ul>
+                <li>Deve conter todos os nutrientes essenciais: proteínas, carboidratos, gorduras, vitaminas e minerais.</li>
+                <li>Para galinhas poedeiras, a ração deve ter <strong>16% a 18% de proteína bruta</strong>.</li>
+                <li>O cálcio é fundamental para a formação da casca do ovo (3,5% a 4% na ração).</li>
+                <li><strong>Não são permitidos</strong> aditivos zootécnicos melhoradores de desempenho e anticoccidianos profiláticos (NBR 16437).</li>
+            </ul>
+
+            <h3>🌿 Alimentação Complementar</h3>
+            <ul>
+                <li><strong>Legumes e verduras:</strong> Couve, alface, cenoura, abóbora (picados).</li>
+                <li><strong>Grãos:</strong> Milho, trigo, sorgo (podem ser oferecidos no pastejo).</li>
+                <li><strong>Insetos e minhocas:</strong> As aves encontram naturalmente no pastejo.</li>
+                <li><strong>Proibido:</strong> Restos de alimentos de restaurantes e feiras.</li>
+            </ul>
+
+            <h3>💧 Água</h3>
+            <ul>
+                <li>Deve ser <strong>limpa, fresca e de boa qualidade microbiológica</strong>.</li>
+                <li>Fornecida à vontade (ad libitum) em bebedouros limpos.</li>
+                <li><strong>Exigência:</strong> Água sem coliformes fecais termotolerantes e/ou <em>E. coli</em>.</li>
+            </ul>
+
+            <div class="box-destaque">
+                <p><strong>🥚 Dica:</strong> A cor da gema é influenciada pela alimentação. O consumo de vegetais verdes e milho pigmenta a gema naturalmente.</p>
+            </div>
+        </div>
+
+        <!-- ====== SEÇÃO SANIDADE ====== -->
+        <div id="secao-sanidade" class="secao">
+            <h2><span class="emoji-titulo">💉</span> Manejo Sanitário e Biosseguridade</h2>
+
+            <p>A prevenção de doenças é essencial para manter o plantel saudável e produtivo.</p>
+
+            <h3>💉 Programas de Vacinação</h3>
+            <ul>
+                <li>As pintainhas devem ser provenientes de estabelecimentos <strong>registrados no Serviço Veterinário Oficial (SVO)</strong>.</li>
+                <li>Vacinação contra <strong>Doença de Newcastle, Bronquite Infecciosa, Gumboro, Micoplasmose e outras</strong> conforme calendário recomendado.</li>
+                <li>Manter registros detalhados de todas as vacinações.</li>
+            </ul>
+
+            <h3>🧹 Controle de Pragas e Limpeza</h3>
+            <ul>
+                <li>Instalar telas e barreiras para evitar a entrada de roedores, moscas e aves silvestres.</li>
+                <li>Fazer a <strong>limpeza e desinfecção</strong> periódica de galpões, equipamentos e comedouros.</li>
+                <li>Trocar e renovar a cama regularmente.</li>
+                <li>Fazer o <strong>vazio sanitário</strong> entre lotes (período sem aves para desinfecção do ambiente).</li>
+            </ul>
+
+            <h3>🚫 Substâncias Proibidas</h3>
+            <div class="box-importante">
+                <p><strong>De acordo com a NBR 16437, é proibido:</strong></p>
+                <ul>
+                    <li>Uso profilático (preventivo) de antibióticos e quimioterápicos.</li>
+                    <li>Aditivos zootécnicos melhoradores de desempenho.</li>
+                    <li>Anticoccidianos de forma profilática.</li>
+                    <li>Corantes e pigmentantes sintéticos (se usados, devem ser declarados no rótulo).</li>
+                </ul>
+            </div>
+
+            <h3>📋 Ficha de Acompanhamento</h3>
+            <p>Cada lote de aves deve possuir uma <strong>ficha de acompanhamento</strong> com registros de:</p>
+            <ul>
+                <li>Mortalidade diária</li>
+                <li>Consumo de ração e água</li>
+                <li>Produção de ovos</li>
+                <li>Vacinações e tratamentos</li>
+                <li>Observações comportamentais</li>
+            </ul>
+        </div>
+
+        <!-- ====== SEÇÃO BENEFICIAMENTO ====== -->
+        <div id="secao-beneficiamento" class="secao">
+            <h2><span class="emoji-titulo">🥚</span> Processo de Beneficiamento e Rastreabilidade</h2>
+
+            <p>O processamento adequado garante a qualidade do ovo até a chegada ao consumidor final.</p>
+
+            <h3>📥 Recepção e Armazenagem</h3>
+            <ul>
+                <li>Os ovos devem ser recebidos em local limpo e organizado.</li>
+                <li>Armazenar em câmara fria ou local arejado, com <strong>temperatura entre 10°C e 15°C</strong>.</li>
+                <li>Evitar variações bruscas de temperatura.</li>
+            </ul>
+
+            <h3>🔦 Seleção e Ovoscopia</h3>
+            <ul>
+                <li>Os ovos são inspecionados um a um para identificar defeitos visíveis (trincas, sujidades) e internos (câmera de ar, manchas).</li>
+                <li>Ovos com defeitos são descartados ou destinados a outros fins.</li>
+            </ul>
+
+            <h3>📦 Classificação e Embalagem</h3>
+            <ul>
+                <li>Os ovos são classificados por <strong>peso</strong> (médio, grande, extra) e <strong>tamanho</strong>.</li>
+                <li>Embalados em bandejas de papel ou plástico, com <strong>rotulagem adequada</strong>.</li>
+                <li>O rótulo deve conter: denominação "ovo caipira", dados do produtor, data de validade, peso, lote e <strong>declaração de conformidade com a NBR 16437</strong>.</li>
+            </ul>
+
+            <h3>🔍 Rastreabilidade (Item 11 da NBR 16437)</h3>
+            <div class="box-info">
+                <p><strong>Exigências:</strong></p>
+                <ul>
+                    <li>A empresa deve manter <strong>documentos que comprovem a rastreabilidade</strong> do produto em todas as etapas.</li>
+                    <li>Deve estar <strong>descrito na nota fiscal</strong> que os ovos foram produzidos no sistema caipira.</li>
+                    <li>Para estabelecimentos mistos, procedimentos rígidos de separação e identificação de lotes.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- ====== SEÇÃO CERTIFICAÇÃO ====== -->
+        <div id="secao-certificacao" class="secao">
+            <h2><span class="emoji-titulo">📜</span> Processos para Certificação</h2>
+
+            <p>Para comercializar ovos caipiras legalmente, é necessário obter o registro no serviço de inspeção correspondente.</p>
+
+            <h3>📊 Resumo das Esferas</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Selo</th>
+                        <th>Órgão</th>
+                        <th>Onde vender</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><span class="selo-box selo-federal">SIF</span></td>
+                        <td>MAPA</td>
+                        <td>Brasil e exportação</td>
+                    </tr>
+                    <tr>
+                        <td><span class="selo-box selo-estadual">SIE</span></td>
+                        <td><strong>IMA</strong></td>
+                        <td>Minas Gerais</td>
+                    </tr>
+                    <tr>
+                        <td><span class="selo-box selo-municipal">SIM</span></td>
+                        <td>Prefeitura de Cambuquira</td>
+                        <td>Cambuquira</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>📄 Registro SIE (IMA)</h3>
+            <p><strong>Para até 1.000 aves:</strong></p>
+            <ul>
+                <li>Cadastro no IMA da região</li>
+                <li>Requerimento de registro</li>
+                <li>Planta de localização da propriedade</li>
+                <li>Memorial descritivo das medidas higiênico-sanitárias</li>
+            </ul>
+            <p><strong>Para mais de 1.000 aves:</strong></p>
+            <ul>
+                <li>Documentos da pessoa física (CPF, CCIR) ou jurídica (CNPJ, contrato)</li>
+                <li>Responsabilidade técnica de Médico Veterinário</li>
+                <li>Planta de localização e planta baixa das instalações</li>
+                <li>Comprovação da qualidade microbiológica da água</li>
+                <li>Vistoria in loco do IMA</li>
+            </ul>
+
+            <h3>🏅 Certifica Minas Ovo Caipira</h3>
+            <p>Programa voluntário do IMA que certifica a qualidade do ovo caipira mineiro.</p>
+            <ul>
+                <li><strong>Etapa 1:</strong> Conhecer as normas de certificação</li>
+                <li><strong>Etapa 2:</strong> Análise da documentação e contrato</li>
+                <li><strong>Etapa 3:</strong> Auditorias in loco (verificação de biosseguridade, bem-estar, instalações, manejo)</li>
+                <li><strong>Etapa 4:</strong> Tratamento de não conformidades</li>
+                <li><strong>Etapa 5:</strong> Aprovação e emissão do selo</li>
+                <li><strong>Etapa 6:</strong> Manutenção com auditorias periódicas (validade: 1 ano)</li>
+            </ul>
+            <div class="box-destaque">
+                <p><strong>🌾 Agricultores familiares:</strong> Isenção de taxas para consultoria e auditoria.</p>
+            </div>
+
+            <h3>📞 Contatos Úteis</h3>
+            <div class="contato-box">
+                <p><strong>Instituto Mineiro de Agropecuária (IMA)</strong></p>
+                <p>📌 Site: <a href="http://ima.mg.gov.br" target="_blank">ima.mg.gov.br</a></p>
+                <p>📞 Gerência de Certificação: (31) 3915-8773</p>
+                <p>📧 E-mail: gec@ima.mg.gov.br</p>
+            </div>
+            <div class="contato-box">
+                <p><strong>Secretaria de Agricultura (Seapa) - Certifica Minas</strong></p>
+                <p>📌 Site: <a href="http://agricultura.mg.gov.br/certificaminas" target="_blank">agricultura.mg.gov.br/certificaminas</a></p>
+                <p>📞 Telefone: (31) 3915-8592</p>
+            </div>
+            <div class="contato-box">
+                <p><strong>Prefeitura de Cambuquira</strong></p>
+                <p>📞 Telefone: (35) 3224-1200</p>
+                <p>📍 Praça Getúlio Vargas, s/n - Centro</p>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ==================== BOTÃO TOPO ==================== -->
+    <button class="btn-topo" id="btnTopo" onclick="voltarAoTopo()">⬆</button>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer>
+        <p>🐔 <strong>Guia da Criação de Galinhas Caipiras</strong> - Cambuquira - MG</p>
+        <p>Baseado nas normas ABNT NBR 16437:2016, MAPA, IMA e boas práticas avícolas</p>
+        <p style="font-size:0.85em; opacity:0.7;">📅 Atualizado em: Julho de 2026 · Material informativo e orientativo</p>
+        <p style="font-size:0.85em; opacity:0.6;">🌾 Criação semiextensiva · Bem-estar animal · Rastreabilidade</p>
+    </footer>
+
+    <!-- ==================== SCRIPT ==================== -->
+    <script>
+        // ===== FUNÇÃO PARA MOSTRAR SEÇÃO =====
+        function mostrarSecao(id, event) {
+            if (event) event.preventDefault();
+
+            // Esconde todas as seções
+            const secoes = document.querySelectorAll('.secao');
+            secoes.forEach(sec => sec.classList.remove('ativa'));
+
+            // Mostra a seção selecionada
+            const secaoAtiva = document.getElementById('secao-' + id);
+            if (secaoAtiva) {
+                secaoAtiva.classList.add('ativa');
+            }
+
+            // Remove a classe 'ativo' de todos os links do menu
+            const links = document.querySelectorAll('nav a');
+            links.forEach(link => link.classList.remove('ativo'));
+
+            // Adiciona 'ativo' ao link clicado
+            const linkClicado = document.querySelector(`nav a[onclick*="${id}"]`);
+            if (linkClicado) {
+                linkClicado.classList.add('ativo');
+            }
+
+            // Rola para o topo da página
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // ===== BOTÃO TOPO =====
+        window.onscroll = function() {
+            const btn = document.getElementById('btnTopo');
+            if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
+                btn.classList.add('visivel');
+            } else {
+                btn.classList.remove('visivel');
+            }
+        };
+
+        function voltarAoTopo() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // ===== DESTAQUE DO MENU NA CARGA =====
+        document.addEventListener('DOMContentLoaded', function() {
+            // Garante que a seção Início está ativa
+            mostrarSecao('inicio', null);
+        });
+    </script>
+
+</body>
+</html>
